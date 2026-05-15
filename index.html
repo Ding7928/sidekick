@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sidekick Co. — We Build, You Grow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0f1923;
+      --dark: #1a2634;
+      --blue-deep: #1e3a5f;
+      --blue-mid: #2d6a9f;
+      --blue-bg: #ddeaf7;
+      --blue-light: #eaf3fb;
+      --blue-pale: #f2f8fd;
+      --gray-6: #3d5068;
+      --gray-4: #7a92a8;
+      --gray-2: #b8cdd9;
+      --gray-1: #dde8f0;
+      --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--blue-pale); color: var(--black); font-family: 'Inter', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px 60px; background: rgba(242,248,253,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--gray-1); transition: padding 0.3s; }
+    nav.scrolled { padding: 14px 60px; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-logo span { color: var(--gray-4); font-weight: 400; }
+    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-4); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--black); }
+    .nav-cta { padding: 10px 24px; background: var(--black); color: var(--white) !important; font-weight: 500 !important; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--dark) !important; }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 70px; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 72px 80px 60px; background: var(--blue-bg); }
+    .hero-tag { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+    .hero-tag::before { content: ''; width: 24px; height: 1px; background: var(--blue-mid); }
+    .hero-left h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.8rem, 5vw, 4.8rem); font-weight: 800; line-height: 1.02; color: var(--black); letter-spacing: -0.03em; margin-bottom: 28px; }
+    .hero-left h1 em { font-style: normal; color: var(--blue-mid); }
+    .hero-left p { font-size: 1rem; color: var(--gray-6); line-height: 1.8; max-width: 380px; margin-bottom: 48px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-black { display: inline-block; padding: 14px 32px; background: var(--black); color: var(--white); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .btn-black:hover { background: var(--dark); }
+    .btn-outline { display: inline-block; padding: 13px 32px; background: transparent; color: var(--gray-6); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gray-2); transition: all 0.2s; }
+    .btn-outline:hover { border-color: var(--black); color: var(--black); }
+
+    .hero-right { background: var(--blue-light); display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; border-left: 1px solid var(--gray-1); }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-1); margin-bottom: 32px; }
+    .stat { background: var(--white); padding: 36px 32px; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; color: var(--black); letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 0.78rem; color: var(--gray-4); }
+    .hero-vision { padding: 28px 32px; border-left: 3px solid var(--blue-mid); background: var(--white); }
+    .hero-vision p { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--black); line-height: 1.5; margin-bottom: 6px; }
+    .hero-vision span { font-size: 0.72rem; color: var(--gray-4); letter-spacing: 0.06em; }
+
+    /* SERVICES */
+    .services { padding: 120px 60px; background: var(--white); }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 56px; }
+    .section-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-4); margin-bottom: 12px; }
+    .section-header h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 2.5vw, 2.4rem); font-weight: 700; color: var(--black); letter-spacing: -0.02em; }
+    .section-header h2 em { font-style: normal; color: var(--gray-2); }
+    .btn-sm { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-4); text-decoration: none; border-bottom: 1px solid var(--gray-1); padding-bottom: 2px; transition: all 0.2s; white-space: nowrap; }
+    .btn-sm:hover { color: var(--black); border-color: var(--black); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--gray-1); }
+    .service-card { background: var(--white); padding: 48px 40px 52px; transition: background 0.2s; }
+    .service-card:hover { background: var(--blue-pale); }
+    .service-num { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; color: var(--gray-2); margin-bottom: 16px; }
+    .service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--black); margin-bottom: 14px; letter-spacing: -0.01em; }
+    .service-card p { font-size: 0.85rem; color: var(--gray-6); line-height: 1.75; margin-bottom: 28px; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 4px 10px; border: 1px solid var(--gray-1); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--gray-4); background: var(--blue-pale); }
+
+    /* VISION */
+    .vision-strip { background: var(--blue-bg); border-top: 1px solid var(--gray-1); border-bottom: 1px solid var(--gray-1); padding: 100px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+    .vision-left h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800; color: var(--black); letter-spacing: -0.03em; line-height: 1.1; }
+    .vision-left h2 em { font-style: normal; color: var(--blue-mid); }
+    .vision-right p { font-size: 0.9rem; color: var(--gray-6); line-height: 1.85; margin-bottom: 16px; }
+    .vision-quote { margin-top: 32px; padding: 24px 28px; border-left: 2px solid var(--blue-mid); background: var(--white); }
+    .vision-quote p { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 600; color: var(--black); font-style: italic; margin-bottom: 6px; }
+    .vision-quote span { font-size: 0.7rem; color: var(--gray-4); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* WORK */
+    .work { padding: 120px 60px; background: var(--white); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-1); margin-top: 56px; }
+    .work-card { background: var(--white); padding: 52px 48px; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; text-decoration: none; color: inherit; transition: background 0.2s; }
+    .work-card:hover { background: var(--blue-pale); }
+    .work-industry { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-2); margin-bottom: 16px; }
+    .work-card h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--black); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .work-card p { font-size: 0.83rem; color: var(--gray-6); line-height: 1.7; }
+    .work-card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; }
+    .work-arrow { font-size: 1.1rem; color: var(--gray-2); transition: transform 0.2s, color 0.2s; }
+    .work-card:hover .work-arrow { transform: translateX(4px); color: var(--black); }
+
+    /* PROCESS */
+    .process { padding: 120px 60px; background: var(--blue-deep); }
+    .process .section-label { color: var(--gray-2); margin-bottom: 16px; }
+    .process h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 800; color: var(--white); letter-spacing: -0.03em; margin-bottom: 72px; }
+    .process h2 em { font-style: normal; color: var(--blue-mid); }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,0.1); }
+    .step { padding: 48px 32px 48px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .step-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: rgba(255,255,255,0.08); line-height: 1; margin-bottom: 24px; }
+    .step h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+    .step p { font-size: 0.82rem; color: var(--gray-2); line-height: 1.7; }
+
+    /* CTA */
+    .cta { padding: 140px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; background: var(--blue-light); border-top: 1px solid var(--gray-1); }
+    .cta h2 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; color: var(--black); line-height: 1.02; letter-spacing: -0.03em; }
+    .cta h2 em { font-style: normal; color: var(--blue-mid); }
+    .cta-right p { font-size: 0.9rem; color: var(--gray-6); line-height: 1.8; margin-bottom: 32px; }
+    .cta-actions { display: flex; flex-direction: column; gap: 12px; }
+    .btn-black-full { display: block; padding: 18px 44px; background: var(--black); color: var(--white); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; text-align: center; }
+    .btn-black-full:hover { background: var(--dark); }
+    .btn-outline-full { display: block; padding: 17px 44px; background: transparent; color: var(--gray-6); font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--gray-2); transition: all 0.2s; text-align: center; }
+    .btn-outline-full:hover { border-color: var(--black); color: var(--black); }
+
+    /* FOOTER */
+    footer { background: var(--black); padding: 80px 60px 40px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 80px; margin-bottom: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 16px; display: block; }
+    .footer-logo span { color: var(--gray-4); font-weight: 400; }
+    .footer-brand p { font-size: 0.82rem; color: var(--gray-4); line-height: 1.75; max-width: 280px; }
+    .footer-col h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-4); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 0.82rem; color: var(--gray-4); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--gray-4); }
+
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+    .fd1 { transition-delay: 0.08s; } .fd2 { transition-delay: 0.16s; } .fd3 { transition-delay: 0.24s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; } nav.scrolled { padding: 12px 24px; }
+      .hero { grid-template-columns: 1fr; padding-top: 64px; }
+      .hero-left { padding: 56px 24px; }
+      .hero-right { padding: 40px 24px; border-left: none; border-top: 1px solid var(--gray-1); }
+      .services { padding: 80px 24px; } .services-grid { grid-template-columns: 1fr; }
+      .vision-strip { grid-template-columns: 1fr; padding: 72px 24px; gap: 40px; }
+      .work { padding: 80px 24px; } .work-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .process { padding: 80px 24px; } .process-steps { grid-template-columns: 1fr 1fr; }
+      .cta { grid-template-columns: 1fr; padding: 80px 24px; gap: 32px; }
+      footer { padding: 60px 24px 32px; } .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Sidekick<span> Co.</span></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="work.html">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Affordable · Professional · Fast</div>
+    <h1>Big business look,<br><em>small biz price.</em></h1>
+    <p>Websites, online presence, and marketing basics — built specifically for small business owners who want to look professional without spending a fortune.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-black">Get Started</a>
+      <a href="work.html" class="btn-outline">See Our Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">$50</div><div class="stat-label">Starting from</div></div>
+      <div class="stat"><div class="stat-num">48h</div><div class="stat-label">Avg. response time</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Small biz focused</div></div>
+      <div class="stat"><div class="stat-num">$0</div><div class="stat-label">Consultation fee</div></div>
+    </div>
+    <div class="hero-vision">
+      <p>"Professional doesn't have to mean expensive."</p>
+      <span>— The mission behind everything we do</span>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-header fade">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2>Simple services,<br><em>real results.</em></h2>
+    </div>
+    <a href="services.html" class="btn-sm">All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade">
+      <div class="service-num">01</div>
+      <h3>Website Design</h3>
+      <p>Clean, fast, mobile-friendly websites that make your business look as good as it is. Built to convert visitors into customers.</p>
+      <div class="service-tags"><span class="tag">Design</span><span class="tag">Development</span><span class="tag">Mobile</span><span class="tag">Hosting</span></div>
+    </div>
+    <div class="service-card fade fd1">
+      <div class="service-num">02</div>
+      <h3>Online Presence</h3>
+      <p>Get found on Google. We set up and optimize your Google Business profile, local SEO, and online directory listings.</p>
+      <div class="service-tags"><span class="tag">Google Business</span><span class="tag">Local SEO</span><span class="tag">Listings</span></div>
+    </div>
+    <div class="service-card fade fd2">
+      <div class="service-num">03</div>
+      <h3>Marketing Basics</h3>
+      <p>Simple, effective marketing that brings in customers — social media setup, email newsletters, and content that works.</p>
+      <div class="service-tags"><span class="tag">Social Media</span><span class="tag">Email</span><span class="tag">Content</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="vision-strip">
+  <div class="vision-left fade">
+    <h2>Every small business<br>deserves a <em>fighting chance.</em></h2>
+  </div>
+  <div class="vision-right fade fd1">
+    <p>Big agencies charge thousands. DIY tools are confusing. Small business owners end up with nothing — or something they're embarrassed to share.</p>
+    <p>We fix that. Straightforward pricing, real results, and someone who actually picks up the phone. Websites from $50.</p>
+    <div class="vision-quote">
+      <p>"Professional doesn't have to mean expensive."</p>
+      <span>— Our founding vision</span>
+    </div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="section-header fade">
+    <div>
+      <div class="section-label">Recent Work</div>
+      <h2>What we've<br><em>built.</em></h2>
+    </div>
+    <a href="work.html" class="btn-sm">All Projects →</a>
+  </div>
+  <div class="work-grid">
+    <a href="work.html#david" class="work-card fade">
+      <div>
+        <div class="work-industry">Outdoor Services · Austin, TX</div>
+        <h3>David Outdoor Services</h3>
+        <p>Full website with services, gallery, and contact form. Built and hosted for free on GitHub Pages.</p>
+      </div>
+      <div class="work-card-bottom">
+        <div class="service-tags"><span class="tag">Web Design</span><span class="tag">Hosting</span></div>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+    <a href="work.html#hygge" class="work-card fade fd1">
+      <div>
+        <div class="work-industry">Photography Studio · Austin, TX</div>
+        <h3>Hygge Studio</h3>
+        <p>Nordic-inspired photography website with gallery, session pages, and booking form.</p>
+      </div>
+      <div class="work-card-bottom">
+        <div class="service-tags"><span class="tag">Web Design</span><span class="tag">Branding</span></div>
+        <span class="work-arrow">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-label">How It Works</div>
+  <h2>Four steps to<br><em>getting started.</em></h2>
+  <div class="process-steps">
+    <div class="step fade"><div class="step-num">01</div><h3>Talk</h3><p>Tell us about your business and goals. Free consultation, no pressure, no jargon.</p></div>
+    <div class="step fade fd1"><div class="step-num">02</div><h3>Plan</h3><p>We put together a clear plan and honest quote. You know exactly what you're getting.</p></div>
+    <div class="step fade fd2"><div class="step-num">03</div><h3>Build</h3><p>We get to work. You'll see progress along the way and have full input throughout.</p></div>
+    <div class="step fade fd3"><div class="step-num">04</div><h3>Grow</h3><p>Launch day and beyond. We stay in your corner for updates, questions, and next steps.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="fade">
+    <h2>Ready to level<br><em>up?</em></h2>
+  </div>
+  <div class="cta-right fade fd1">
+    <p>Whether you need a website, better Google visibility, or just don't know where to start — first conversation is always free. No jargon, no pressure.</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn-black-full">Start a Conversation</a>
+      <a href="services.html" class="btn-outline-full">View All Services</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Sidekick<span> Co.</span></span>
+      <p>Affordable websites and marketing for small business owners. Professional results without the agency price tag. Websites from $50. Austin, TX.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#web">Website Design</a></li>
+        <li><a href="services.html#seo">Online Presence</a></li>
+        <li><a href="services.html#marketing">Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sidekick Co. · Austin, TX</span>
+    <span>Your business, our mission.</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

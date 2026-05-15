@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Work — Sidekick Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #0f1923; --dark: #1a2634; --blue-deep: #1e3a5f; --blue-mid: #2d6a9f;
+      --blue-bg: #ddeaf7; --blue-light: #eaf3fb; --blue-pale: #f2f8fd;
+      --gray-6: #3d5068; --gray-4: #7a92a8; --gray-2: #b8cdd9; --gray-1: #dde8f0; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--blue-pale); color: var(--black); font-family: 'Inter', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 22px 60px; background: rgba(242,248,253,0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--gray-1); transition: padding 0.3s; }
+    nav.scrolled { padding: 14px 60px; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--black); text-decoration: none; }
+    .nav-logo span { color: var(--gray-4); font-weight: 400; }
+    .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.78rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-4); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--black); }
+    .nav-cta { padding: 10px 24px; background: var(--black); color: var(--white) !important; font-weight: 500 !important; transition: background 0.2s !important; }
+    .nav-cta:hover { background: var(--dark) !important; }
+
+    /* PAGE HEADER */
+    .page-header { padding: 140px 60px 80px; background: var(--blue-bg); border-bottom: 1px solid var(--gray-1); }
+    .eyebrow { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--blue-mid); }
+    .page-header h1 { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; color: var(--black); letter-spacing: -0.03em; line-height: 1; margin-bottom: 24px; }
+    .page-header h1 em { font-style: normal; color: var(--blue-mid); }
+    .page-header p { font-size: 1rem; color: var(--gray-6); max-width: 480px; line-height: 1.75; }
+
+    /* WORK ITEMS */
+    .work-list { padding: 80px 60px 120px; display: flex; flex-direction: column; gap: 2px; background: var(--gray-1); }
+
+    .work-item {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      min-height: 480px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .work-item:hover { background: var(--blue-pale); }
+
+    .work-item-left {
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--gray-1);
+    }
+    .work-num { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; color: var(--gray-1); line-height: 1; margin-bottom: 32px; letter-spacing: -0.04em; }
+    .work-industry { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 12px; }
+    .work-item h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 800; color: var(--black); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+    .work-item-meta { display: flex; flex-direction: column; gap: 8px; }
+    .meta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { padding: 4px 10px; border: 1px solid var(--gray-1); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--gray-4); background: var(--blue-pale); }
+
+    .work-item-right { padding: 64px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+    .work-desc { font-size: 0.95rem; color: var(--gray-6); line-height: 1.85; margin-bottom: 32px; }
+    .work-details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px; padding: 32px; background: var(--blue-pale); }
+    .detail-item {}
+    .detail-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-4); margin-bottom: 6px; }
+    .detail-val { font-size: 0.88rem; color: var(--black); font-weight: 400; }
+
+    .work-item-actions { display: flex; gap: 12px; align-items: center; }
+    .btn-visit {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      background: var(--black); color: var(--white);
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .btn-visit:hover { background: var(--dark); }
+    .btn-visit svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .visit-note { font-size: 0.72rem; color: var(--gray-4); }
+
+    /* CTA */
+    .cta { padding: 120px 60px; background: var(--blue-deep); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .cta h2 { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 3.5vw, 3.2rem); font-weight: 800; color: var(--white); letter-spacing: -0.03em; line-height: 1.1; }
+    .cta h2 em { font-style: normal; color: var(--blue-mid); }
+    .cta-right p { font-size: 0.9rem; color: var(--gray-2); line-height: 1.8; margin-bottom: 32px; }
+    .btn-white { display: block; padding: 17px 40px; background: var(--white); color: var(--black); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; text-align: center; margin-bottom: 12px; transition: background 0.2s; }
+    .btn-white:hover { background: var(--blue-pale); }
+    .btn-ghost { display: block; padding: 16px 40px; background: transparent; color: var(--gray-2); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.15); text-align: center; transition: all 0.2s; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+
+    footer { background: var(--black); padding: 80px 60px 40px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 80px; margin-bottom: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 16px; display: block; }
+    .footer-logo span { color: var(--gray-4); font-weight: 400; }
+    .footer-brand p { font-size: 0.82rem; color: var(--gray-4); line-height: 1.75; max-width: 280px; }
+    .footer-col h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gray-4); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul a { font-size: 0.82rem; color: var(--gray-4); text-decoration: none; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--gray-4); }
+
+    .fade { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade.visible { opacity: 1; transform: none; }
+    .fd1 { transition-delay: 0.1s; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .page-header { padding: 110px 24px 56px; }
+      .work-list { padding: 40px 0 80px; }
+      .work-item { grid-template-columns: 1fr; }
+      .work-item-left { padding: 40px 24px 32px; border-right: none; border-bottom: 1px solid var(--gray-1); }
+      .work-item-right { padding: 32px 24px 48px; }
+      .work-details { grid-template-columns: 1fr 1fr; }
+      .cta { grid-template-columns: 1fr; padding: 80px 24px; gap: 32px; }
+      footer { padding: 60px 24px 32px; } .footer-top { grid-template-columns: 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">Sidekick<span> Co.</span></a>
+  <ul class="nav-links">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="work.html" class="active">Work</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<header class="page-header">
+  <div class="eyebrow">Portfolio</div>
+  <h1>Our <em>work</em></h1>
+  <p>Real projects for real small businesses. Every site built from scratch, designed to perform.</p>
+</header>
+
+<div class="work-list">
+
+  <!-- PROJECT 1 -->
+  <div class="work-item fade" id="david">
+    <div class="work-item-left">
+      <div class="work-num">01</div>
+      <div>
+        <div class="work-industry">Outdoor Services · Austin, TX</div>
+        <h2>David Outdoor Services</h2>
+      </div>
+      <div class="work-item-meta">
+        <div class="meta-row">
+          <span class="tag">Web Design</span>
+          <span class="tag">Development</span>
+          <span class="tag">Free Hosting</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-item-right">
+      <p class="work-desc">David runs a local outdoor services company in Austin — pavers, artificial turf, gravel, landscaping, drainage, and fence installation. He needed a professional web presence to compete with larger companies and make it easy for customers to request a free estimate.<br><br>We built a clean, warm-toned website with a full services page, project gallery, and a contact form with a prominent "Free Estimate" button — all hosted for free on GitHub Pages.</p>
+      <div class="work-details">
+        <div class="detail-item"><div class="detail-label">Industry</div><div class="detail-val">Outdoor / Landscaping</div></div>
+        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-val">Austin, TX</div></div>
+        <div class="detail-item"><div class="detail-label">Deliverable</div><div class="detail-val">4-page website</div></div>
+        <div class="detail-item"><div class="detail-label">Hosting</div><div class="detail-val">Free (GitHub Pages → Netlify)</div></div>
+      </div>
+      <div class="work-item-actions">
+        <a href="https://davidoutdoorservices.netlify.app/" target="_blank" class="btn-visit">
+          Visit Site
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <span class="visit-note">↗ Live on Netlify</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="work-item fade fd1" id="hygge">
+    <div class="work-item-left">
+      <div class="work-num">02</div>
+      <div>
+        <div class="work-industry">Photography Studio · Austin, TX</div>
+        <h2>Hygge Studio</h2>
+      </div>
+      <div class="work-item-meta">
+        <div class="meta-row">
+          <span class="tag">Web Design</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Gallery</span>
+        </div>
+      </div>
+    </div>
+    <div class="work-item-right">
+      <p class="work-desc">Hygge Studio is a family photography studio in Austin specializing in golden hour outdoor sessions, milestone photography (newborns, birthdays, graduations, weddings, maternity), and seasonal holiday mini sessions at locations like Brush Creek and Lakeline Park.<br><br>We designed a Nordic-inspired website with a warm, minimal aesthetic — featuring a filterable photo gallery with lightbox, detailed session pages for each offering, and an interactive booking form where clients can select their session type before submitting.</p>
+      <div class="work-details">
+        <div class="detail-item"><div class="detail-label">Industry</div><div class="detail-val">Photography</div></div>
+        <div class="detail-item"><div class="detail-label">Location</div><div class="detail-val">Austin, TX</div></div>
+        <div class="detail-item"><div class="detail-label">Deliverable</div><div class="detail-val">5-page website</div></div>
+        <div class="detail-item"><div class="detail-label">Style</div><div class="detail-val">Nordic / Minimal</div></div>
+      </div>
+      <div class="work-item-actions">
+        <a href="https://hyggestudio.netlify.app/" target="_blank" class="btn-visit">
+          Visit Site
+          <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <span class="visit-note">↗ Live on Netlify</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="cta">
+  <div class="fade">
+    <h2>Want to be our<br>next <em>project?</em></h2>
+  </div>
+  <div class="cta-right fade fd1">
+    <p>We're always looking for small businesses ready to level up their online presence. Reach out — the first conversation is free.</p>
+    <a href="contact.html" class="btn-white">Start a Conversation</a>
+    <a href="services.html" class="btn-ghost">View Our Services</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">Sidekick<span> Co.</span></span>
+      <p>We help small businesses build a professional online presence — without the complexity or the big agency cost. Austin, TX · Bilingual EN/CN</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="services.html#web">Website Design</a></li>
+        <li><a href="services.html#seo">Online Presence</a></li>
+        <li><a href="services.html#marketing">Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="work.html">Our Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sidekick Co. · Austin, TX</span>
+    <span>Your business, our mission.</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+  const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
